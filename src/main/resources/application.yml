@@ -1,0 +1,25 @@
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      authentication-database: admin
+      username: root
+      password: example
+      database: circuit-breaker
+
+client:
+  comments:
+    url: http://localhost:8082
+
+resilience4j.circuitbreaker:
+  instances:
+    comments:
+      registerHealthIndicator: true
+      slidingWindowSize: 10
+      minimumNumberOfCalls: 5
+      slowCallRateThreshold: 50
+      slowCallDurationThreshold: 2000ms
+      permittedNumberOfCallsInHalfOpenState: 3
+      waitDurationInOpenState: 10000
+      failureRateThreshold: 50

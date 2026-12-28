@@ -1,0 +1,18 @@
+{
+   "request":{
+      "method":"GET",
+      "url":"/comments/6b2ee4d550ef3c2471619ea7"
+   },
+   "response":{
+      "status":200,
+      "headers":{
+         "Content-Type":"application/json"
+      },
+      "jsonBody":[
+         {
+            "author":"João",
+            "text":"Muito bom o curso do DevDeOlho"
+         }
+      ]
+   }
+}

@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "Publicações locais",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Criar publicação",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/v1/publications",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Minha primeira publicação\",\n  \"imageUrl\": \"https://example.com/imagem.jpg\",\n  \"text\": \"Teste de publicação pelo Postman.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Listar publicações",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/publications"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    const publications = pm.response.json();",
+              "    pm.collectionVariables.set(\"publicationId\", publications.length ? publications[0].id : \"\");",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buscar publicação por ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/publications/{{publicationId}}"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "publicationId",
+      "value": ""
+    }
+  ]
+}
